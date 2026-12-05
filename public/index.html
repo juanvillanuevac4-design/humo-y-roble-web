@@ -114,6 +114,19 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,12,11,.92);backdrop-f
 .box.laser .w,.box.laser .n{color:#3E2512;text-shadow:0 1px 0 rgba(255,214,170,.25),0 -1px 1px rgba(40,20,8,.6)}
 
 /* Personaliza */
+.gcard-sec{padding:72px 0;background:radial-gradient(ellipse at 25% 50%,#241B14 0%,var(--ink) 70%)}
+.gcard-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.gcard-stage{display:flex;flex-direction:column;align-items:center}
+.gcard{position:relative;margin:0;width:min(100%,420px);aspect-ratio:5/7;background:linear-gradient(160deg,#FBF6EC 0%,#F1E7D3 100%);color:#2A211A;border-radius:6px;padding:46px 40px 40px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(201,162,75,.35);transform:rotate(-2.5deg);display:flex;flex-direction:column;text-align:center}
+.gcard::before{content:"";position:absolute;inset:14px;border:1px solid #C9A24B;border-radius:3px;pointer-events:none}
+.gcard::after{content:"";position:absolute;inset:19px;border:.5px solid rgba(201,162,75,.55);border-radius:2px;pointer-events:none}
+.gc-mono{font:700 15px var(--display);letter-spacing:.18em;color:#A8832F;margin-bottom:22px}
+.gc-to{font:italic 600 28px var(--display);margin:0 0 16px;color:#2A211A}
+.gc-msg{font:italic 400 19px/1.55 var(--display);margin:0;color:#3A2E24;flex:1;overflow-wrap:anywhere;white-space:pre-line}
+.gc-from{font:italic 600 18px var(--display);margin:18px 0 0;color:#6B5232}
+.gc-seal{position:absolute;right:-18px;bottom:-18px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B23A2E 0%,#8C2218 55%,#5E140D 100%);box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 0 0 6px rgba(0,0,0,.12);display:grid;place-items:center;transform:rotate(8deg)}
+.gc-seal span{font:700 17px var(--display);color:#E7B9A9;opacity:.85;border:1.5px solid rgba(231,185,169,.55);border-radius:50%;width:56px;height:56px;display:grid;place-items:center}
+@media (max-width:860px){.gcard-grid{grid-template-columns:1fr}.gcard{transform:none}}
 .perso{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .preview{padding:28px;border-radius:24px;background:var(--coal-2);border:1px solid var(--line)}
 .preview .box{height:300px}
@@ -223,7 +236,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
   <div class="wrap nav">
     <a class="brand" href="#inicio" aria-label="Humo &amp; Roble, inicio"><span class="mono">H&amp;R</span><b>Humo &amp; Roble</b></a>
     <nav aria-label="Principal">
-      <a href="#modelos">Modelos</a><a href="#kits">Kits</a><a href="#personaliza">Personaliza</a><a href="#como">Cómo funciona</a><a href="#recetas">Recetas</a><a href="#empresas">Empresas</a><a href="#preguntas">Preguntas</a>
+      <a href="#modelos">Modelos</a><a href="#kits">Kits</a><a href="#personaliza">Personaliza</a><a href="#tarjeta">Tarjeta</a><a href="#como">Cómo funciona</a><a href="#recetas">Recetas</a><a href="#empresas">Empresas</a><a href="#preguntas">Preguntas</a>
     </nav>
     <button class="cart-btn" id="openCart" type="button" aria-label="Abrir carro">Carro <span class="count num" id="cartCount">0</span></button>
   </div>
@@ -237,7 +250,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       <h1>El humo que tu whisky <em>estaba esperando</em>.</h1>
       <p class="lead">Una tapa ahumadora de madera, cuatro maderas aromáticas y treinta segundos. Convierte cualquier Old Fashioned en un ritual de bar, en una caja lista para regalar con el nombre de quien la recibe.</p>
       <div class="cta"><a class="btn btn-gold" href="#kits">Elegir mi kit · desde <span class="num">$49.990</span></a><a class="btn btn-ghost" href="#empresas">Regalos corporativos</a></div>
-      <div class="chips"><span class="chip"><b>Nombre</b> incluido</span><span class="chip"><b>Envío gratis</b> en la Región Metropolitana</span><span class="chip"><b>Recetario</b> + video por QR</span></div>
+      <div class="chips"><span class="chip"><b>Nombre</b> incluido</span><span class="chip"><b>Envío gratis</b> en la Región Metropolitana</span><span class="chip"><b>Tarjeta</b> con tu mensaje</span><span class="chip"><b>Recetario</b> + video por QR</span></div>
     </div>
     <div class="stage vid" aria-label="Videos grabados con nuestro kit">
       <video id="heroVid" src="video/ritual-casa.mp4?v=4" poster="video/ritual-casa.jpg?v=4" autoplay muted playsinline preload="auto"></video>
@@ -292,6 +305,32 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       <div class="field"><span class="legend" id="lgTier">Nivel</span><div class="opts" role="group" aria-labelledby="lgTier" id="pTier"></div></div>
       <div class="field"><span class="legend" id="lgKit">Versión</span><div class="opts" role="group" aria-labelledby="lgKit" id="pKit"></div></div>
       <div class="row" style="align-items:center;gap:16px;flex-wrap:wrap"><div class="price num" id="pPrice">$49.990</div><button class="btn btn-gold" type="submit">Agregar al carro</button></div>
+    </form>
+  </div>
+</section>
+<section class="gcard-sec" id="tarjeta" aria-labelledby="tarjetaTitle">
+  <div class="wrap gcard-grid">
+    <div class="gcard-stage">
+      <figure class="gcard" aria-label="Vista previa de la tarjeta de regalo">
+        <div class="gc-mono">H&amp;R</div>
+        <p class="gc-to" id="gcTo">Para papá</p>
+        <p class="gc-msg" id="gcMsg">Por las conversaciones largas y los brindis que aún nos quedan. Que este humo te acompañe en cada uno de ellos.</p>
+        <p class="gc-from" id="gcFrom">Con cariño, Cami</p>
+        <div class="gc-seal" aria-hidden="true"><span>H&amp;R</span></div>
+      </figure>
+      <p class="hint" style="text-align:center;margin-top:14px">Tarjeta de papel algodón, impresa con tu mensaje y cerrada con sello de lacre.</p>
+    </div>
+    <form class="form" id="gcForm" novalidate>
+      <div><div class="eyebrow">Tarjeta de regalo incluida</div><h2 id="tarjetaTitle" style="font-size:clamp(32px,4vw,46px);margin-top:10px">Lo que no cabe en el whisky, va en la tarjeta</h2>
+        <p class="lead" style="margin-top:12px">Escribe tu mensaje y lo imprimimos en una tarjeta elegante, sellada con lacre dentro de la caja. Sin costo extra.</p></div>
+      <div class="field"><span class="legend" id="lgOcc">Ideas para empezar</span><div class="opts" role="group" aria-labelledby="lgOcc">
+        <button type="button" class="opt" data-occ="navidad" aria-pressed="true">Navidad</button><button type="button" class="opt" data-occ="cumple" aria-pressed="false">Cumpleaños</button><button type="button" class="opt" data-occ="gracias" aria-pressed="false">Agradecimiento</button><button type="button" class="opt" data-occ="aniv" aria-pressed="false">Aniversario</button></div></div>
+      <div class="row" style="gap:12px;flex-wrap:wrap">
+        <div class="field" style="flex:1;min-width:160px"><label for="gcToIn">Para</label><input type="text" id="gcToIn" maxlength="30" value="papá" autocomplete="off"></div>
+        <div class="field" style="flex:1;min-width:160px"><label for="gcFromIn">Firma</label><input type="text" id="gcFromIn" maxlength="30" value="Con cariño, Cami" autocomplete="off"></div>
+      </div>
+      <div class="field"><label for="gcMsgIn">Tu mensaje</label><textarea id="gcMsgIn" maxlength="200" rows="4">Por las conversaciones largas y los brindis que aún nos quedan. Que este humo te acompañe en cada uno de ellos.</textarea><span class="hint"><span id="gcCount">0</span>/200 caracteres. Se guarda en tu pedido.</span></div>
+      <div><a class="btn btn-gold" href="#kits">Elegir mi kit</a></div>
     </form>
   </div>
 </section>
@@ -537,6 +576,19 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
   });
 
   renderTiers(); renderPerso(); renderRecipes(); renderCart(); setModel("barril",false);
+  var OCC={navidad:["papá","Por las conversaciones largas y los brindis que aún nos quedan. Que este humo te acompañe en cada uno de ellos.","Con cariño, Cami"],
+    cumple:["Andrés","Otro año más sabio, otro whisky mejor servido. Que celebres este y muchos más con buen humo y mejor compañía.","Un abrazo, Pato"],
+    gracias:["Sra. Carolina","Gracias por la confianza y por un año de trabajo conjunto. Un brindis por los proyectos que vienen.","Tu equipo"],
+    aniv:["mi amor","Diez años y todavía me sorprendes. Este es para nuestras noches de conversación sin apuro.","Tuya, siempre"]};
+  function gcSync(fromCart){
+    var to=$("gcToIn").value.trim(), msg=$("gcMsgIn").value, fr=$("gcFromIn").value.trim();
+    $("gcTo").textContent=to?"Para "+to:""; $("gcMsg").textContent=msg||"Tu mensaje aquí."; $("gcFrom").textContent=fr;
+    $("gcCount").textContent=msg.length;
+    if(!fromCart){var full=(to?"Para "+to+": ":"")+msg.trim()+(fr?" — "+fr:""); $("cMsg").value=full.slice(0,200);}
+  }
+  ["gcToIn","gcMsgIn","gcFromIn"].forEach(function(id){$(id).addEventListener("input",function(){gcSync(false);});});
+  document.querySelectorAll("[data-occ]").forEach(function(b){b.addEventListener("click",function(){var o=OCC[b.dataset.occ];$("gcToIn").value=o[0];$("gcMsgIn").value=o[1];$("gcFromIn").value=o[2];document.querySelectorAll("[data-occ]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});gcSync(false);});});
+  gcSync(true);
   $("waFloat").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Humo & Roble, quiero saber más de los kits ahumadores.");
 
   // Humo: partículas que suben desde la tapa
