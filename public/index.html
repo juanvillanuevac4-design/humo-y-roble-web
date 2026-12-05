@@ -254,7 +254,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       <div class="chips"><span class="chip"><b>Nombre</b> incluido</span><span class="chip"><b>Envío gratis</b> en la Región Metropolitana</span><span class="chip"><b>Tarjeta</b> con tu mensaje</span><span class="chip"><b>Recetario</b> + video por QR</span></div>
     </div>
     <div class="stage vid" aria-label="Videos grabados con nuestro kit">
-      <video id="heroVid" src="video/ritual-casa.mp4?v=5" poster="video/ritual-casa.jpg?v=5" autoplay muted playsinline preload="auto"></video>
+      <video id="heroVid" src="video/ritual-casa.mp4?v=6" poster="video/ritual-casa.jpg?v=6" autoplay muted playsinline preload="auto"></video>
       <button class="film-sound" id="heroSound" type="button" aria-pressed="false">Activar sonido</button>
       <div class="vid-dots" aria-hidden="true"><span class="on"></span><span></span></div>
     </div>
@@ -621,7 +621,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 </script>
 <script>
 (function(){var v=document.getElementById("heroVid"),b=document.getElementById("heroSound");if(!v)return;
-var list=[["video/ritual-casa.mp4?v=5","video/ritual-casa.jpg?v=5"],["video/regalo-ciervo.mp4?v=5","video/regalo-ciervo.jpg?v=5"]],i=0,dots=document.querySelectorAll(".vid-dots span");
+var list=[["video/ritual-casa.mp4?v=6","video/ritual-casa.jpg?v=6"],["video/regalo-ciervo.mp4?v=6","video/regalo-ciervo.jpg?v=6"]],i=0,dots=document.querySelectorAll(".vid-dots span");
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(rm){v.removeAttribute("autoplay");v.pause();v.controls=true;}
 function go(n){i=n%list.length;v.src=list[i][0];v.poster=list[i][1];dots.forEach(function(d,k){d.classList.toggle("on",k===i);});var p=v.play();if(p&&p.catch)p.catch(function(){});}
