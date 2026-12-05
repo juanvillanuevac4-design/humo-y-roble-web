@@ -275,7 +275,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       </div>
     </div>
     <div class="tiers" id="tiers"></div>
-    <p class="hint" style="margin-top:18px"><b style="color:#C9A24B">Preventa Navidad:</b> primeras 10 unidades Premium, entrega desde el 25 de noviembre. Pedidos con despacho a regiones hasta el 15 de diciembre. Kit Premium suma base de madera, soplete recargable (se envía sin gas) y tapón vertedor cabeza de ciervo. Todos los precios incluyen IVA y envío.</p>
+    <p class="hint" style="margin-top:18px"><b style="color:#C9A24B">Preventa Navidad:</b> primeras 10 unidades Premium, entrega desde el 25 de noviembre. Pedidos con despacho a regiones hasta el 15 de diciembre. Kit Premium suma molde de hielo de silicona redondo, soplete recargable (se envía sin gas) y tapón vertedor cabeza de ciervo. Todos los precios incluyen IVA y envío.</p>
   </div>
 </section>
 
@@ -322,7 +322,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
         <tbody>
           <tr><td>Caja</td><td>Cartón rígido negro mate</td><td>Madera</td><td>Madera</td></tr>
           <tr><td>Logo y nombre</td><td>Vinilo dorado</td><td>Vinilo dorado</td><td>Vinilo dorado</td></tr>
-          <tr><td>2 vasos de whisky con su nombre</td><td>—</td><td>—</td><td class="yes">Incluidos</td></tr>
+          <tr><td>2 vasos de whisky de cristal</td><td>—</td><td>—</td><td class="yes">Incluidos</td></tr>
           <tr><td>Kit Básico</td><td class="num">$49.990</td><td class="num">$54.990</td><td class="num">$64.990</td></tr>
           <tr><td>Kit Premium</td><td class="num">$79.990</td><td class="num">$86.990</td><td class="num">$99.990</td></tr>
           <tr><td>Recetario, presentación de regalo y envío</td><td class="yes">Incluido</td><td class="yes">Incluido</td><td class="yes">Incluido</td></tr>
@@ -377,9 +377,9 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     <div class="eyebrow">Preguntas frecuentes</div>
     <h2 style="font-size:clamp(32px,4vw,46px);margin:10px 0 18px">Antes de regalar</h2>
     <details><summary>¿El soplete viene con gas?</summary><p>No. Por normativa de transporte se envía vacío. Se recarga con gas butano de cualquier ferretería o supermercado.</p></details>
-    <details><summary>¿Qué diferencia hay entre Madera Vinilo y Roble Reserva?</summary><p>Las dos usan caja de madera con logo y nombre en vinilo dorado. Roble Reserva suma 2 vasos de whisky de cristal con el nombre del destinatario: el regalo completo para estrenar el ritual.</p></details>
+    <details><summary>¿Qué diferencia hay entre Madera Vinilo y Roble Reserva?</summary><p>Las dos usan caja de madera con logo y nombre en vinilo dorado. Roble Reserva suma 2 vasos de whisky de cristal: el regalo completo para estrenar el ritual.</p></details>
     <details><summary>¿Puedo escribir mi propio mensaje en la tarjeta?</summary><p>Sí. Al reservar, escribe tu mensaje (hasta 200 caracteres) y lo imprimimos en la tarjeta de regalo que va dentro del kit. Si no escribes nada, va una tarjeta con un saludo de Humo &amp; Roble.</p></details>
-    <details><summary>¿Cómo se cuidan los vasos personalizados?</summary><p>Lávalos a mano, sin esponja abrasiva y sin lavavajillas, para que el vinilo dure.</p></details>
+    <details><summary>¿Cómo se cuida la tapa barrica?</summary><p>Límpiala con el cepillo incluido después de cada uso, sin agua ni lavavajillas, y guárdala seca.</p></details>
     <details><summary>¿Cuánto demora el envío?</summary><p>Despachamos en 1 a 2 días hábiles. En la Región Metropolitana llega en 24 a 48 horas; en regiones, en 2 a 5 días hábiles. El envío es gratis.</p></details>
     <details><summary>¿Sirve para otras bebidas?</summary><p>Sí: whisky, ron, mezcal, cócteles y también quesos, frutos secos y postres.</p></details>
     <details><summary>¿Venden whisky?</summary><p>No. Vendemos accesorios de coctelería; el whisky lo pone quien recibe el regalo.</p></details>
@@ -416,10 +416,10 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
   var TIERS=[
     {id:"noir",name:"Noir",tag:"Base",finish:"Caja negra de cartón · vinilo dorado",cls:"noir",p:{b:49990,p:79990}},
     {id:"madera",name:"Madera Vinilo",tag:"Más elegido",finish:"Caja de madera · logo y nombre en vinilo",cls:"wood-bg vinyl",p:{b:54990,p:86990},featured:true},
-    {id:"roble",name:"Roble Reserva",tag:"Reserva",finish:"Caja de madera · vinilo dorado · 2 vasos con su nombre",cls:"wood-bg vinyl",p:{b:64990,p:99990},extra:"2 vasos de whisky con su nombre"}
+    {id:"roble",name:"Roble Reserva",tag:"Reserva",finish:"Caja de madera · vinilo dorado · 2 vasos de cristal",cls:"wood-bg vinyl",p:{b:64990,p:99990},extra:"2 vasos de whisky de cristal"}
   ];
   var BASE=["Tapa ahumadora barrica de madera","4 latas de viruta: roble, cerezo, manzano, nogal","Cuchara y cepillo de limpieza","Nombre del destinatario incluido","Recetario premium + video por QR"];
-  var PLUS=["Base de madera para servir","Soplete recargable (sin gas)","Tapón vertedor cabeza de ciervo"];
+  var PLUS=["Molde de hielo de silicona redondo","Soplete recargable (sin gas)","Tapón vertedor cabeza de ciervo"];
   var WA="56957594566"; // <-- número de WhatsApp de Humo & Roble (56 + 9 + 8 dígitos)
   var state={kit:"p",pTier:"noir",pKit:"p",cart:[]};
   var fmt=function(n){return "$"+n.toLocaleString("es-CL");};
@@ -450,7 +450,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     var nm=raw?esc(raw.toUpperCase()):"PARA: TU NOMBRE";
     var box=$("pvBox"); box.className="box "+t.cls;
     $("pvName").innerHTML=nm;
-    $("pvCaption").textContent="Caja "+t.name+" · "+(t.id==="roble"?"nombre en vinilo + 2 vasos con su nombre":"nombre en vinilo")+" · Kit "+(state.pKit==="b"?"Básico":"Premium");
+    $("pvCaption").textContent="Caja "+t.name+" · "+(t.id==="roble"?"nombre en vinilo + 2 vasos de cristal":"nombre en vinilo")+" · Kit "+(state.pKit==="b"?"Básico":"Premium");
     $("pPrice").textContent=fmt(t.p[state.pKit]);
     $("pTier").innerHTML=TIERS.map(function(x){return '<button type="button" class="opt" data-ptier="'+x.id+'" aria-pressed="'+(x.id===state.pTier)+'">'+x.name+'</button>';}).join("");
     $("pKit").innerHTML=[["b","Kit Básico"],["p","Kit Premium"]].map(function(k){return '<button type="button" class="opt" data-pkit="'+k[0]+'" aria-pressed="'+(k[0]===state.pKit)+'">'+k[1]+'</button>';}).join("");
