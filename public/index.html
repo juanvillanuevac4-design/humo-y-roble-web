@@ -212,7 +212,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
   .nav nav{order:3;width:100%;gap:16px;padding-bottom:10px;overflow-x:auto}
 }
 .wa-float{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#C9A24B;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:60}.wa-float:hover{background:#E0BC6A}.wa-float[hidden]{display:none}.wa-float:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.film{padding:56px 0 72px}.film-box{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}.film-box video{display:block;width:100%;height:100%;object-fit:cover}.film-sound{position:absolute;right:14px;bottom:14px;background:rgba(14,12,11,.75);color:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 14px var(--body);cursor:pointer}.film-sound:hover{border-color:var(--gold)}.film-sound:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.film{padding:56px 0 72px}.film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:22px;justify-content:center}.film-box{position:relative;margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:9/16}.film-box video{display:block;width:100%;height:100%;object-fit:cover}.film-box figcaption{position:absolute;left:14px;bottom:14px;color:var(--ivory);font:600 14px var(--body);background:rgba(14,12,11,.6);padding:6px 12px;border-radius:999px}.film-sound{position:absolute;right:12px;bottom:12px;background:rgba(14,12,11,.75);color:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 14px var(--body);cursor:pointer}.film-sound:hover{border-color:var(--gold)}.film-sound:focus-visible{outline:2px solid var(--gold);outline-offset:2px}@media (max-width:560px){.film-grid{gap:10px}.film-sound{padding:6px 10px;font-size:12px;right:8px;bottom:8px}.film-box figcaption{display:none}}
 </style>
 </head>
 <body>
@@ -246,13 +246,21 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
   </div>
 </section>
 
-<section class="film" id="video" aria-label="Video: el ritual del ahumado">
+<section class="film" id="video" aria-label="Videos: el ritual del ahumado">
   <div class="wrap">
-    <div class="eyebrow">Míralo en 15 segundos</div>
+    <div class="eyebrow">Grabado con nuestro kit</div>
     <h2 style="margin:6px 0 22px">Así se ahúma un whisky en casa</h2>
-    <div class="film-box">
-      <video id="filmVideo" src="video/el-ritual.mp4?v=2" poster="video/el-ritual.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video>
-      <button class="film-sound" id="filmSound" type="button" aria-pressed="false">Activar sonido</button>
+    <div class="film-grid">
+      <figure class="film-box">
+        <video src="video/ritual-casa.mp4?v=3" poster="video/ritual-casa.jpg?v=3" autoplay muted loop playsinline preload="metadata" aria-label="Video: hielo, whisky, tapa barril, soplete y humo"></video>
+        <button class="film-sound" type="button" aria-pressed="false">Activar sonido</button>
+        <figcaption>El ritual</figcaption>
+      </figure>
+      <figure class="film-box">
+        <video src="video/regalo-ciervo.mp4?v=3" poster="video/regalo-ciervo.jpg?v=3" autoplay muted loop playsinline preload="metadata" aria-label="Video: regalo con tapón vertedor de ciervo y humo"></video>
+        <button class="film-sound" type="button" aria-pressed="false">Activar sonido</button>
+        <figcaption>Para regalar</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -546,9 +554,11 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 })();
 </script>
 <script>
-(function(){var v=document.getElementById("filmVideo"),b=document.getElementById("filmSound");if(!v||!b)return;
-if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();v.controls=true;}
-b.addEventListener("click",function(){v.muted=!v.muted;if(!v.muted){v.play();}b.textContent=v.muted?"Activar sonido":"Silenciar";b.setAttribute("aria-pressed",String(!v.muted));});})();
+(function(){var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".film-box").forEach(function(box){var v=box.querySelector("video"),b=box.querySelector(".film-sound");if(!v||!b)return;
+if(rm){v.removeAttribute("autoplay");v.pause();v.controls=true;}
+b.addEventListener("click",function(){var on=v.muted;document.querySelectorAll(".film-box video").forEach(function(o){if(o!==v){o.muted=true;}});document.querySelectorAll(".film-sound").forEach(function(o){o.textContent="Activar sonido";o.setAttribute("aria-pressed","false");});
+v.muted=!on;if(on){v.play();}b.textContent=on?"Silenciar":"Activar sonido";b.setAttribute("aria-pressed",String(on));});});})();
 </script>
 </body>
 </html>
