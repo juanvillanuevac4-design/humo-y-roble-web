@@ -127,6 +127,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,12,11,.92);backdrop-f
 .gc-seal{position:absolute;right:-18px;bottom:-18px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B23A2E 0%,#8C2218 55%,#5E140D 100%);box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 0 0 6px rgba(0,0,0,.12);display:grid;place-items:center;transform:rotate(8deg)}
 .gc-seal span{font:700 17px var(--display);color:#E7B9A9;opacity:.85;border:1.5px solid rgba(231,185,169,.55);border-radius:50%;width:56px;height:56px;display:grid;place-items:center}
 @media (max-width:860px){.gcard-grid{grid-template-columns:1fr}.gcard{transform:none}}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.45;margin:4px 0 12px}.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--gold);flex:none}.consent a{color:var(--gold)}.legal{display:flex;flex-wrap:wrap;gap:6px 18px}.legal a{color:var(--muted)}.legal a:hover{color:var(--gold)}
 .perso{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .preview{padding:28px;border-radius:24px;background:var(--coal-2);border:1px solid var(--line)}
 .preview .box{height:300px}
@@ -432,7 +433,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 
 <footer>
   <div class="wrap foot">
-    <div>© 2026 Humo &amp; Roble · Accesorios de coctelería · Santiago, Chile</div>
+    <div>© 2026 Humo &amp; Roble · Papel Recuerdos Juan Villanueva E.I.R.L. · RUT 77.449.034-5 · Esteban Huerta 2108, Buin · <a href="mailto:contacto@vilcan.cl">contacto@vilcan.cl</a></div>
+    <nav class="legal" aria-label="Información legal"><a href="terminos.html">Términos y Condiciones</a><a href="privacidad.html">Política de Privacidad</a><a href="cookies.html">Política de Cookies</a><a href="seguridad.html">Política de Seguridad</a></nav>
     <div>Disfruta con moderación. Venta solo a mayores de 18 años.</div>
   </div>
 </footer>
@@ -446,6 +448,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     <div class="row" style="font-weight:700;font-size:18px"><span>Total</span><span class="num" id="total">$0</span></div>
     <div class="field"><label for="cMsg">Mensaje para la tarjeta de regalo (opcional)</label><textarea id="cMsg" maxlength="200" rows="3" placeholder="Ej.: Feliz cumpleaños, papá. Que cada ahumado te recuerde lo mucho que te queremos."></textarea><span class="hint">Hasta 200 caracteres. Lo imprimimos en la tarjeta del kit. Si son varios regalos, indícanos un mensaje por kit en WhatsApp.</span></div>
     <div class="field"><label for="cCom">Comuna de despacho</label><input type="text" id="cCom" placeholder="Ej.: Providencia" autocomplete="address-level2"></div>
+    <label class="consent"><input type="checkbox" id="cAcepto"> <span>Soy mayor de 18 años y acepto los <a href="terminos.html" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>. Entiendo que los kits personalizados no tienen derecho a retracto; la garantía legal se mantiene.</span></label>
     <button class="btn btn-gold" id="checkout" type="button">Reservar por WhatsApp</button>
     <p class="hint" style="margin-top:8px">Te confirmamos stock, fecha de entrega y datos de transferencia por WhatsApp. Preventa: abono 50% para reservar.</p>
     <p class="note" id="checkoutNote" role="status" hidden></p>
@@ -551,6 +554,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     else if(el.id==="closeCart"){openCart(false);}
     else if(el.id==="checkout"){
       if(!state.cart.length){$("checkoutNote").textContent="Agrega al menos un kit para reservar.";$("checkoutNote").hidden=false;return;}
+      if(!$("cAcepto").checked){$("checkoutNote").textContent="Para continuar, marca que aceptas los Términos y la Política de Privacidad.";$("checkoutNote").hidden=false;$("cAcepto").focus();return;}
+      $("checkoutNote").hidden=true;
       var lines=state.cart.map(function(i){return "• "+i.q+" × "+i.t+" Kit "+(i.kit==="b"?"Básico":"Premium")+" – modelo "+MODELS[i.model]+" ("+fmt(i.price*i.q)+")"+(i.name?" – Nombre: "+i.name:"");});
       var tot=state.cart.reduce(function(a,i){return a+i.q*i.price;},0), com=$("cCom").value.trim(), cm=$("cMsg").value.trim();
       var msg="Hola Humo & Roble, quiero reservar en la preventa:\n"+lines.join("\n")+"\nTotal: "+fmt(tot)+" (IVA incluido; envío gratis en la RM, a regiones por cotizar)"+(cm?"\nMensaje para la tarjeta: \""+cm+"\"":"")+(com?"\nComuna: "+com:"");
