@@ -468,6 +468,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     {id:"comp",name:"Kit Complementos",tag:"Más elegido",finish:"Todo lo necesario para ahumar desde el primer día",cls:"noir",price:69990,plus:PLUS,featured:true},
     {id:"vasos",name:"Kit Complementos + Vasos",tag:"Regalo completo",finish:"Complementos más 2 vasos de whisky",cls:"noir",price:79990,was:84990,promo:"Promo Navidad hasta el 24/12",plus:PLUS.concat(["2 vasos de whisky de 354 ml"]),img:"img/vaso-whisky.jpg?v=6"}
   ];
+  var MAILTO="contacto@vilcan.cl"; // los pedidos y cotizaciones también llegan a este correo (FormSubmit)
+  function sendMail(subject,body){try{fetch("https://formsubmit.co/ajax/"+MAILTO,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({_subject:subject,_template:"table",_captcha:"false",detalle:body})}).catch(function(){});}catch(e){}}
   var WA="56957594566"; // <-- número de WhatsApp de Humo & Roble (56 + 9 + 8 dígitos)
   var state={pTier:"comp",model:"barril",cart:[]};
   var MODELS={barril:"Barril",hex:"Hexagonal"};
@@ -560,6 +562,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       var lines=state.cart.map(function(i){return "• "+i.q+" × "+i.t+" – modelo "+MODELS[i.model]+" ("+fmt(i.price*i.q)+")"+(i.name?" – Nombre: "+i.name:"");});
       var tot=state.cart.reduce(function(a,i){return a+i.q*i.price;},0), com=$("cCom").value.trim(), cm=$("cMsg").value.trim();
       var msg="Hola Humo & Roble, quiero hacer este pedido:\n"+lines.join("\n")+"\nTotal: "+fmt(tot)+" (IVA incluido; envío gratis en la RM, a regiones por cotizar)"+(cm?"\nMensaje para la tarjeta: \""+cm+"\"":"")+(com?"\nComuna: "+com:"");
+      sendMail("Nuevo pedido web Humo & Roble",msg);
       window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
     }
   });
@@ -578,6 +581,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     note.textContent="Abriendo WhatsApp con tu solicitud de cotización para "+emp+"."+est;
     note.hidden=false;
     var msg="Hola Humo & Roble, quiero cotizar regalos corporativos.\nEmpresa: "+emp+($("bRut").value.trim()?" (RUT "+$("bRut").value.trim()+")":"")+"\nContacto: "+nom+" – "+mail+"\nKit: "+tier+"\nCantidad: "+q+($("bMsg").value.trim()?"\nComentarios: "+$("bMsg").value.trim():"");
+    sendMail("Cotización empresas: "+emp,msg);
     window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
   });
 
