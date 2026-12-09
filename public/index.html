@@ -92,6 +92,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,12,11,.92);backdrop-f
 .tier h3{font-size:28px}
 .tier .finish{color:var(--muted);font-size:14px;margin-top:-8px}
 .price{font:700 34px var(--body);letter-spacing:-.01em}
+.stock{font-size:13px;color:#8FBF7A;margin:4px 0 10px}.stock.out{color:#D98C6A}
 .tier-img{margin:0}.tier-img img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}.tier-img figcaption{font-size:12px;color:var(--muted);margin-top:6px}
 .price small{display:block;font:500 13px var(--body);color:var(--muted);letter-spacing:0}
 .tier ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted)}
@@ -233,7 +234,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 </style>
 </head>
 <body>
-<div class="demo-bar">Sitio de demostración: el carro funciona, pero el pago y el envío de formularios aún no están conectados.</div>
+
 <header>
   <div class="wrap nav">
     <a class="brand" href="#inicio" aria-label="Humo &amp; Roble, inicio"><span class="mono">H&amp;R</span><b>Humo &amp; Roble</b></a>
@@ -460,6 +461,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 (function(){
   var BASE=["Tapa ahumadora de madera (modelo Barril o Hexagonal)","4 latas de viruta: roble, cerezo, manzano, nogal","Cuchara y cepillo de limpieza","Caja negra rígida con el nombre en vinilo dorado","Tarjeta con tu mensaje y sello de lacre","Recetario premium + video por QR"];
   var PLUS=["Soplete recargable (sin gas)","Dispensador vertedor cabeza de ciervo","Base de madera","Molde de hielo de silicona redondo"];
+  // STOCK DISPONIBLE: cambia estos números cuando tengas kits armados (0 = sin stock)
+  var STOCK={basico:0,comp:0,vasos:0};
   var TIERS=[
     {id:"basico",name:"Kit Básico",tag:"Para empezar",finish:"El ritual completo en caja de regalo",cls:"noir",price:44990,plus:[]},
     {id:"comp",name:"Kit Complementos",tag:"Más elegido",finish:"Todo lo necesario para ahumar desde el primer día",cls:"noir",price:69990,plus:PLUS,featured:true},
@@ -482,7 +485,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       html+='<article class="tier'+(t.featured?" featured":"")+'"><span class="tag">'+t.tag+'</span>'+boxHTML(t)+
         '<div><h3>'+t.name+'</h3></div><p class="finish">'+t.finish+'</p>'+(t.img?'<figure class="tier-img"><img src="'+t.img+'" alt="Vaso de whisky recién ahumado, lleno de humo, sobre base de madera" loading="lazy" width="640" height="640"><figcaption>Recién ahumado, en el vaso del kit (354 ml)</figcaption></figure>':'')+
         '<div class="price num">'+(t.was?'<s style="font-size:18px;color:var(--muted);font-weight:500;margin-right:8px">'+fmt(t.was)+'</s>':'')+fmt(t.price)+'<small>'+(t.promo?'<b style="color:#C9A24B">'+t.promo+'</b> · ':'')+'IVA incluido · envío gratis RM</small></div>'+
-        '<ul>'+items+'</ul><button class="btn '+(t.featured?"btn-gold":"btn-ghost")+'" type="button" data-add="'+t.id+'">Agregar al carro</button></article>';
+        '<ul>'+items+'</ul>'+stockHTML(t)+(STOCK[t.id]>0?'<button class="btn '+(t.featured?"btn-gold":"btn-ghost")+'" type="button" data-add="'+t.id+'">Agregar al carro</button>':'<button class="btn btn-ghost" type="button" data-notify="'+t.id+'">Sin stock · Avísame</button>')+'</article>';
     });
     $("tiers").innerHTML=html;
   }
@@ -498,7 +501,12 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     $("pPrice").textContent=fmt(t.price);
     $("pTier").innerHTML=TIERS.map(function(x){return '<button type="button" class="opt" data-ptier="'+x.id+'" aria-pressed="'+(x.id===state.pTier)+'">'+x.name+'</button>';}).join("");
   }
+  function stockHTML(t){var n=STOCK[t.id]||0;return '<p class="stock'+(n>0?'':' out')+'">'+(n>0?(n<=5?'Quedan '+n+' disponibles':'Disponible'):'Sin stock por ahora')+'</p>';}
+  function notify(id){var t=tierById(id);window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Humo & Roble, quiero que me avisen cuando haya stock del "+t.name+"."),"_blank","noopener");}
   function addToCart(tierId,name){
+    if(!(STOCK[tierId]>0)){toast("Sin stock por ahora. Te avisamos por WhatsApp.");notify(tierId);return;}
+    var inCart=state.cart.filter(function(i){return i.key.indexOf(tierId)===0;}).reduce(function(a,i){return a+i.q;},0);
+    if(inCart>=STOCK[tierId]){toast("No hay más stock de este kit.");return;}
     var t=tierById(tierId);
     var key=tierId+state.model+(name||"");
     var found=state.cart.filter(function(i){return i.key===key;})[0];
@@ -536,11 +544,12 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
   document.addEventListener("click",function(e){
     var el=e.target.closest("button"); if(!el) return;
     if(el.dataset.add){addToCart(el.dataset.add,"");}
+    else if(el.dataset.notify){notify(el.dataset.notify);}
     else if(el.dataset.ptier){state.pTier=el.dataset.ptier;renderPerso();}
     else if(el.dataset.modelPick){setModel(el.dataset.modelPick,true);}
     else if(el.dataset.img){var g=el.closest(".gal");g.querySelector(".main").src=el.dataset.img;g.querySelectorAll("[data-img]").forEach(function(b){b.setAttribute("aria-pressed",String(b===el));});}
     else if(el.dataset.wood){wsel=el.dataset.wood;renderRecipes();}
-    else if(el.dataset.inc){state.cart[+el.dataset.inc].q++;renderCart();}
+    else if(el.dataset.inc){var it=state.cart[+el.dataset.inc],tid=it.key.replace(/(barril|hex).*$/,"");var tot=state.cart.filter(function(i){return i.key.indexOf(tid)===0;}).reduce(function(a,i){return a+i.q;},0);if(tot>=(STOCK[tid]||0)){toast("No hay más stock de este kit.");}else{it.q++;renderCart();}}
     else if(el.dataset.dec){var i=+el.dataset.dec;state.cart[i].q--;if(state.cart[i].q<=0)state.cart.splice(i,1);renderCart();}
     else if(el.id==="openCart"){openCart(true);}
     else if(el.id==="closeCart"){openCart(false);}
