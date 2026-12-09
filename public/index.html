@@ -577,7 +577,10 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       var lines=state.cart.map(function(i){return "• "+i.q+" × "+i.t+" – modelo "+MODELS[i.model]+" ("+fmt(i.price*i.q)+")"+(i.name?" – Nombre: "+i.name:"");});
       var tot=state.cart.reduce(function(a,i){return a+i.q*i.price;},0), com=$("cCom").value.trim(), cm=$("cMsg").value.trim();
       var msg="Hola Humo & Roble, quiero hacer este pedido:\n"+lines.join("\n")+"\nTotal: "+fmt(tot)+" (IVA incluido; envío gratis en la RM, a regiones por cotizar)"+(cm?"\nMensaje para la tarjeta: \""+cm+"\"":"")+(com?"\nComuna: "+com:"");
-      sendMail("Nuevo pedido web Humo & Roble",msg);
+      var oid=new Date().toISOString().slice(2,16).replace(/[-:T]/g,"");
+      var pd={id:oid,date:new Date().toLocaleString("es-CL"),to:($("gcToIn").value.trim()?"Para "+$("gcToIn").value.trim():""),msg:$("gcMsgIn").value.trim()||cm,from:$("gcFromIn").value.trim(),names:state.cart.filter(function(i){return i.name;}).map(function(i){return i.name;}),items:lines};
+      var link=location.origin+"/pedido.html#"+btoa(unescape(encodeURIComponent(JSON.stringify(pd)))).replace(/\+/g,"-").replace(/\//g,"_");
+      sendMail("Nuevo pedido web Humo & Roble "+oid,msg+"\n\nArchivos para imprimir (tarjeta Word/PDF y nombres SVG 8 mm para la ScanNCut):\n"+link);
       window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
     }
   });

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Archivos del pedido · Humo &amp; Roble</title>
+<style>
+@font-face{font-family:PFI;src:url(fonts/PlayfairDisplay-Italic.ttf)}
+@font-face{font-family:PFSI;src:url(fonts/PlayfairDisplay-SemiBoldItalic.ttf)}
+@font-face{font-family:PFB;src:url(fonts/PlayfairDisplay-Bold.ttf)}
+body{margin:0;background:#0F0D0C;color:#EDE6DA;font:15px/1.5 system-ui,sans-serif;padding:28px}
+h1{font:700 26px PFB,serif;color:#C9A24B;margin:0 0 6px}
+.wrap{max-width:900px;margin:auto;display:grid;grid-template-columns:320px 1fr;gap:28px}
+.card{background:#FBF6EC;color:#2A211A;aspect-ratio:4/5;border-radius:4px;padding:34px 30px;display:flex;flex-direction:column;justify-content:center;text-align:center;outline:1px solid #C9A24B;outline-offset:-12px}
+.card .m{font:12px PFB,serif;letter-spacing:.25em;color:#A8832F;margin-bottom:16px}.card .t{font:24px PFSI,serif;margin-bottom:12px}
+.card .g{font:15px/1.45 PFI,serif;color:#3A2E24;white-space:pre-line}.card .f{font:15px PFSI,serif;color:#6B5232;margin-top:12px}
+button{background:#C9A24B;color:#141110;border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
+.box{border:1px solid #3A322C;border-radius:10px;padding:14px 16px;margin-bottom:14px}.muted{color:#A79B8C;font-size:13px}
+.name{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #2A2420;padding:8px 0}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div><div class="card"><div class="m">H&amp;R</div><div class="t" id="cTo"></div><div class="g" id="cMsg"></div><div class="f" id="cFrom"></div></div>
+  <p class="muted">Tarjeta 10 × 12,5 cm. Imprime al 100 % (sin ajustar a página) en opalina marfil.</p></div>
+  <div>
+    <h1>Archivos del pedido</h1>
+    <p class="muted" id="meta"></p>
+    <div class="box"><b>Tarjeta con el mensaje</b><br>
+      <button id="bDocx">Descargar Word</button><button id="bPdf">Descargar PDF</button></div>
+    <div class="box"><b>Nombres para la ScanNCut</b> <span class="muted">(letras de 8 mm de alto, Manrope SemiBold)</span><div id="names"></div></div>
+    <div class="box"><b>Detalle</b><pre id="det" style="white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;margin:8px 0 0"></pre></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var D={to:"",msg:"",from:"",names:[],items:[],id:""};
+  try{var h=location.hash.slice(1);if(h){D=Object.assign(D,JSON.parse(decodeURIComponent(escape(atob(h.replace(/-/g,"+").replace(/_/g,"/"))))));}}catch(e){}
+  if(!D.to&&!D.msg){D.to="Para papá";D.msg="Por las conversaciones largas y los brindis que aún nos quedan. Que este humo te acompañe en cada uno de ellos.";D.from="Con cariño, Cami";}
+  $("cTo").textContent=D.to;$("cMsg").textContent=D.msg;$("cFrom").textContent=D.from;
+  $("meta").textContent=(D.id?"Pedido "+D.id+" · ":"")+(D.date||"");
+  $("det").textContent=(D.items||[]).join("\n")||"(sin detalle)";
+  var slug=function(s){return (s||"tarjeta").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w]+/g,"_").replace(/^_|_$/g,"").slice(0,40)};
+  var base="Tarjeta_"+slug(D.to.replace(/^para\s+/i,""))+(D.id?"_"+D.id:"");
+  function dl(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();}
+  function ab(url){return fetch(url).then(function(r){return r.arrayBuffer()})}
+  function b64(buf){var s="",b=new Uint8Array(buf);for(var i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)}
+  // Word
+  $("bDocx").onclick=function(){
+    var d=docx,mm=function(v){return Math.round(v*56.6929)};
+    var P=function(t,font,size,color,o){o=o||{};return new d.Paragraph({alignment:d.AlignmentType.CENTER,spacing:{after:(o.after||0)*20,line:o.line?Math.round(240*o.line):undefined},
+      children:[new d.TextRun({text:t,font:font,size:size*2,color:color,italics:!!o.i,bold:!!o.b,characterSpacing:o.cs||0})]})};
+    var doc=new d.Document({sections:[{properties:{verticalAlign:d.VerticalAlign.CENTER,page:{size:{width:mm(100),height:mm(125)},margin:{top:mm(14),bottom:mm(14),left:mm(14),right:mm(14)},
+      borders:{pageBorderTop:{style:d.BorderStyle.DOUBLE,size:4,color:"C9A24B",space:14},pageBorderBottom:{style:d.BorderStyle.DOUBLE,size:4,color:"C9A24B",space:14},pageBorderLeft:{style:d.BorderStyle.DOUBLE,size:4,color:"C9A24B",space:14},pageBorderRight:{style:d.BorderStyle.DOUBLE,size:4,color:"C9A24B",space:14},pageBorders:{offsetFrom:d.PageBorderOffsetFrom.PAGE}}}},
+      children:[P("H&R","Playfair Display",10,"A8832F",{b:1,after:16,cs:60}),P(D.to,"Playfair Display SemiBold",20,"2A211A",{i:1,after:12}),
+        P(D.msg,"Playfair Display",13,"3A2E24",{i:1,after:12,line:1.25}),P(D.from,"Playfair Display SemiBold",13,"6B5232",{i:1})]}]});
+    d.Packer.toBlob(doc).then(function(b){dl(b,base+".docx")});
+  };
+  // PDF
+  $("bPdf").onclick=function(){
+    Promise.all(["PlayfairDisplay-Italic","PlayfairDisplay-SemiBoldItalic","PlayfairDisplay-Bold"].map(function(f){return ab("fonts/"+f+".ttf")})).then(function(fs){
+      var J=window.jspdf.jsPDF,doc=new J({unit:"pt",format:[283.465,354.331]});
+      [["PFI",fs[0]],["PFSI",fs[1]],["PFB",fs[2]]].forEach(function(x){doc.addFileToVFS(x[0]+".ttf",b64(x[1]));doc.addFont(x[0]+".ttf",x[0],"normal")});
+      var W=283.465,H=354.331,k=2.83465,tw=W-28*k;
+      doc.setDrawColor(201,162,75);doc.setLineWidth(.6);doc.rect(5*k,5*k,W-10*k,H-10*k);doc.setLineWidth(.3);doc.rect(6.4*k,6.4*k,W-12.8*k,H-12.8*k);
+      doc.setFont("PFI");doc.setFontSize(13);var ml=doc.splitTextToSize(D.msg,tw);
+      doc.setFont("PFSI");doc.setFontSize(20);var tl=doc.splitTextToSize(D.to,tw);doc.setFontSize(13);var fl=doc.splitTextToSize(D.from,tw);
+      var lh=13*1.45,total=10+16+tl.length*24+12+ml.length*lh+12+fl.length*17,y=(H-total)/2;
+      function line(t,f,s,c,yy,cs){doc.setFont(f);doc.setFontSize(s);doc.setTextColor(c[0],c[1],c[2]);doc.text(t,W/2,yy,{align:"center",charSpace:cs||0})}
+      y+=10;line("H&R","PFB",10,[168,131,47],y,3);y+=16;
+      tl.forEach(function(t){y+=20;line(t,"PFSI",20,[42,33,26],y);y+=4});y+=12;
+      ml.forEach(function(t){y+=13;line(t,"PFI",13,[58,46,36],y);y+=lh-13});y+=12;
+      fl.forEach(function(t){y+=13;line(t,"PFSI",13,[107,82,50],y);y+=4});
+      dl(doc.output("blob"),base+".pdf");
+    });
+  };
+  // ScanNCut names (cap height 8 mm)
+  var names=(D.names||[]).filter(function(n){return n&&n.trim()});
+  if(!names.length){$("names").innerHTML='<p class="muted">Este pedido no trae nombre para la tapa.</p>';}
+  else ab("fonts/Manrope-SemiBold.ttf").then(function(buf){
+    var font=opentype.parse(buf),upm=font.unitsPerEm,cap=font.tables.os2.sCapHeight||upm*.7,CAP=8,fs=CAP*upm/cap,sp=0.2*fs;
+    names.forEach(function(n,i){
+      var s=n.toUpperCase(),gl=font.stringToGlyphs(s),tot=0;gl.forEach(function(g){tot+=g.advanceWidth*fs/upm+sp});tot-=sp;
+      var M=6,Wd=Math.ceil(tot+2*M),Hd=CAP+2*M,x=M,y=M+CAP,d="";
+      gl.forEach(function(g){d+=g.getPath(x,y,fs).toPathData(3);x+=g.advanceWidth*fs/upm+sp});
+      var svg='<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+Wd+'mm" height="'+Hd+'mm" viewBox="0 0 '+Wd+' '+Hd+'"><title>'+s.replace(/[<&>]/g,"")+'</title><path d="'+d+'" fill="#C9A24B"/></svg>';
+      var row=document.createElement("div");row.className="name";
+      row.innerHTML='<span>'+s.replace(/[<&>]/g,"")+' <span class="muted">· '+tot.toFixed(0)+' × 8 mm</span></span>';
+      var b=document.createElement("button");b.textContent="Descargar SVG";b.onclick=function(){dl(new Blob([svg],{type:"image/svg+xml"}),"Nombre_"+slug(n)+"_8mm.svg")};
+      row.appendChild(b);$("names").appendChild(row);
+    });
+  });
+})();
+</script>
+</body>
+</html>
