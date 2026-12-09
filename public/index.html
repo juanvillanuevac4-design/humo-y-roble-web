@@ -92,6 +92,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,12,11,.92);backdrop-f
 .tier h3{font-size:28px}
 .tier .finish{color:var(--muted);font-size:14px;margin-top:-8px}
 .price{font:700 34px var(--body);letter-spacing:-.01em}
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}.comp{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#15110F;padding-bottom:14px}.comp img,.comp-ph{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}.comp-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(160deg,#1E1B19,#0F0D0C);color:var(--gold)}.comp-ph span{font:700 28px var(--display,serif);border:1.5px solid var(--gold);border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center}.comp-ph small{color:var(--muted);font-size:12px}.comp h3{font-size:17px;margin:12px 14px 4px}.comp p{font-size:13px;color:var(--muted);margin:0 14px}#complementos{padding:56px 0}
 .stock{font-size:13px;color:#8FBF7A;margin:4px 0 10px}.stock.out{color:#D98C6A}
 .tier-img{margin:0}.tier-img img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}.tier-img figcaption{font-size:12px;color:var(--muted);margin-top:6px}
 .price small{display:block;font:500 13px var(--body);color:var(--muted);letter-spacing:0}
@@ -239,7 +240,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
   <div class="wrap nav">
     <a class="brand" href="#inicio" aria-label="Humo &amp; Roble, inicio"><span class="mono">H&amp;R</span><b>Humo &amp; Roble</b></a>
     <nav aria-label="Principal">
-      <a href="#modelos">Modelos</a><a href="#kits">Kits</a><a href="#personaliza">Personaliza</a><a href="#tarjeta">Tarjeta</a><a href="#como">Cómo funciona</a><a href="#recetas">Recetas</a><a href="#empresas">Empresas</a><a href="#preguntas">Preguntas</a>
+      <a href="#modelos">Modelos</a><a href="#kits">Kits</a><a href="#complementos">Complementos</a><a href="#personaliza">Personaliza</a><a href="#tarjeta">Tarjeta</a><a href="#como">Cómo funciona</a><a href="#recetas">Recetas</a><a href="#empresas">Empresas</a><a href="#preguntas">Preguntas</a>
     </nav>
     <button class="cart-btn" id="openCart" type="button" aria-label="Abrir carro">Carro <span class="count num" id="cartCount">0</span></button>
   </div>
@@ -292,6 +293,20 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     </div>
     <div class="tiers" id="tiers"></div>
     <p class="hint" style="margin-top:18px"><b style="color:#C9A24B">Navidad:</b> Kit Complementos + Vasos a $79.990 (antes $84.990) hasta el 24 de diciembre. Pedidos con despacho a regiones hasta el 15 de diciembre. Los tres kits vienen en caja negra rígida de regalo con el nombre en vinilo dorado. El soplete se envía sin gas. Todos los precios incluyen IVA. Envío gratis en la Región Metropolitana; a regiones el envío se cotiza al confirmar el pedido.</p>
+  </div>
+</section>
+
+<section id="complementos" aria-labelledby="compTitle">
+  <div class="wrap">
+    <div class="eyebrow">Incluidos en los kits Complementos</div>
+    <h2 id="compTitle" style="font-size:clamp(32px,4vw,46px);margin:10px 0 22px">Los complementos</h2>
+    <div class="comp-grid">
+      <article class="comp"><div class="comp-ph" role="img" aria-label="Foto próximamente"><span>H&amp;R</span><small>Foto próximamente</small></div><h3>Soplete recargable</h3><p>Enciende la viruta en segundos. Se envía sin gas; se recarga con butano.</p></article>
+      <article class="comp"><img src="img/comp-ciervo.jpg?v=1" alt="Dispensador cabeza de ciervo" loading="lazy" width="640" height="640"><h3>Dispensador cabeza de ciervo</h3><p>Vertedor dorado que se pone en la botella y sirve sin gotear.</p></article>
+      <article class="comp"><img src="img/comp-base.jpg?v=1" alt="Base de madera" loading="lazy" width="640" height="640"><h3>Base de madera</h3><p>Rodaja de madera natural para servir el vaso y apoyar la tapa.</p></article>
+      <article class="comp"><div class="comp-ph" role="img" aria-label="Foto próximamente"><span>H&amp;R</span><small>Foto próximamente</small></div><h3>Molde de hielo redondo</h3><p>Esfera de hielo que se derrite lento y no agua el whisky.</p></article>
+      <article class="comp"><img src="img/vaso-whisky.jpg?v=6" alt="2 vasos de whisky (354 ml)" loading="lazy" width="640" height="640"><h3>2 vasos de whisky (354 ml)</h3><p>Solo en el Kit Complementos + Vasos.</p></article>
+    </div>
   </div>
 </section>
 
@@ -466,7 +481,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
   var TIERS=[
     {id:"basico",name:"Kit Básico",tag:"Para empezar",finish:"El ritual completo en caja de regalo",cls:"noir",price:44990,plus:[]},
     {id:"comp",name:"Kit Complementos",tag:"Más elegido",finish:"Todo lo necesario para ahumar desde el primer día",cls:"noir",price:69990,plus:PLUS,featured:true},
-    {id:"vasos",name:"Kit Complementos + Vasos",tag:"Regalo completo",finish:"Complementos más 2 vasos de whisky",cls:"noir",price:79990,was:84990,promo:"Promo Navidad hasta el 24/12",plus:PLUS.concat(["2 vasos de whisky de 354 ml"]),img:"img/vaso-whisky.jpg?v=6"}
+    {id:"vasos",name:"Kit Complementos + Vasos",tag:"Regalo completo",finish:"Complementos más 2 vasos de whisky",cls:"noir",price:79990,was:84990,promo:"Promo Navidad hasta el 24/12",plus:PLUS.concat(["2 vasos de whisky de 354 ml"])}
   ];
   var MAILTO="contacto@vilcan.cl"; // los pedidos y cotizaciones también llegan a este correo (FormSubmit)
   function sendMail(subject,body){try{fetch("https://formsubmit.co/ajax/"+MAILTO,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({_subject:subject,_template:"table",_captcha:"false",detalle:body})}).catch(function(){});}catch(e){}}
