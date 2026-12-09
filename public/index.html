@@ -250,7 +250,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       <div class="eyebrow">Kit ahumador de whisky · armado en Chile</div>
       <h1>El humo que tu whisky <em>estaba esperando</em>.</h1>
       <p class="lead">Una tapa ahumadora de madera, cuatro maderas aromáticas y treinta segundos. Convierte cualquier Old Fashioned en un ritual de bar, en una caja lista para regalar con el nombre de quien la recibe.</p>
-      <div class="cta"><a class="btn btn-gold" href="#kits">Elegir mi kit · desde <span class="num">$49.990</span></a><a class="btn btn-ghost" href="#empresas">Regalos corporativos</a></div>
+      <div class="cta"><a class="btn btn-gold" href="#kits">Elegir mi kit · desde <span class="num">$44.990</span></a><a class="btn btn-ghost" href="#empresas">Regalos corporativos</a></div>
       <div class="chips"><span class="chip"><b>Nombre</b> incluido</span><span class="chip"><b>Envío gratis</b> en la Región Metropolitana</span><span class="chip"><b>Tarjeta</b> con tu mensaje</span><span class="chip"><b>Recetario</b> + video por QR</span></div>
     </div>
     <div class="stage vid" aria-label="Videos grabados con nuestro kit">
@@ -286,26 +286,21 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 <section class="alt" id="kits">
   <div class="wrap">
     <div class="head-row">
-      <div><div class="eyebrow">Tres niveles, seis regalos</div><h2>Elige la caja, nosotros ponemos el ritual</h2></div>
-      <div class="toggle" role="group" aria-label="Versión del kit">
-        <button type="button" id="tBas" aria-pressed="false">Kit Básico</button>
-        <button type="button" id="tPre" aria-pressed="true">Kit Premium</button>
-      </div>
+      <div><div class="eyebrow">Tres kits, una caja de regalo</div><h2>Elige tu kit, nosotros ponemos el ritual</h2></div>
     </div>
     <div class="tiers" id="tiers"></div>
-    <p class="hint" style="margin-top:18px"><b style="color:#C9A24B">Preventa Navidad:</b> primeras 10 unidades Premium, entrega desde el 25 de noviembre. Pedidos con despacho a regiones hasta el 15 de diciembre. Kit Premium suma molde de hielo de silicona redondo, soplete recargable (se envía sin gas) y tapón vertedor cabeza de ciervo. Todos los precios incluyen IVA. Envío gratis en la Región Metropolitana; a regiones el envío se cotiza al confirmar el pedido.</p>
+    <p class="hint" style="margin-top:18px"><b style="color:#C9A24B">Navidad:</b> pedidos con despacho a regiones hasta el 15 de diciembre. Los tres kits vienen en caja negra rígida de regalo con el nombre en vinilo dorado. El soplete se envía sin gas. Todos los precios incluyen IVA. Envío gratis en la Región Metropolitana; a regiones el envío se cotiza al confirmar el pedido.</p>
   </div>
 </section>
 
 <section id="personaliza">
   <div class="wrap perso">
-    <div class="preview"><div class="box noir" id="pvBox"><span class="m">H&amp;R</span><span class="w">HUMO &amp; ROBLE</span><span class="n" id="pvName">PARA: TU NOMBRE</span></div><p class="hint" style="margin-top:14px" id="pvCaption">Caja Noir · nombre en vinilo dorado</p></div>
+    <div class="preview"><div class="box noir" id="pvBox"><span class="m">H&amp;R</span><span class="w">HUMO &amp; ROBLE</span><span class="n" id="pvName">PARA: TU NOMBRE</span></div><p class="hint" style="margin-top:14px" id="pvCaption">Caja negra · nombre en vinilo dorado</p></div>
     <form class="form" id="persoForm" novalidate>
       <div><div class="eyebrow">Personalización incluida</div><h2 style="font-size:clamp(32px,4vw,46px);margin-top:10px">Con su nombre en la tapa</h2></div>
-      <div class="field"><label for="pName">Nombre del destinatario</label><input type="text" id="pName" maxlength="18" placeholder="Ej.: Papá Jorge" autocomplete="off"><span class="hint">Hasta 18 caracteres. Lo cortamos en vinilo dorado, según el nivel.</span></div>
-      <div class="field"><span class="legend" id="lgTier">Nivel</span><div class="opts" role="group" aria-labelledby="lgTier" id="pTier"></div></div>
-      <div class="field"><span class="legend" id="lgKit">Versión</span><div class="opts" role="group" aria-labelledby="lgKit" id="pKit"></div></div>
-      <div class="row" style="align-items:center;gap:16px;flex-wrap:wrap"><div class="price num" id="pPrice">$49.990</div><button class="btn btn-gold" type="submit">Agregar al carro</button></div>
+      <div class="field"><label for="pName">Nombre del destinatario</label><input type="text" id="pName" maxlength="18" placeholder="Ej.: Papá Jorge" autocomplete="off"><span class="hint">Hasta 18 caracteres. Lo cortamos en vinilo dorado para la tapa de la caja.</span></div>
+      <div class="field"><span class="legend" id="lgTier">Kit</span><div class="opts" role="group" aria-labelledby="lgTier" id="pTier"></div></div>
+      <div class="row" style="align-items:center;gap:16px;flex-wrap:wrap"><div class="price num" id="pPrice">$69.990</div><button class="btn btn-gold" type="submit">Agregar al carro</button></div>
     </form>
   </div>
 </section>
@@ -361,15 +356,17 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     </div>
     <div class="cmp">
       <table>
-        <caption class="hint" style="text-align:left;padding:14px 18px;caption-side:top">Diferencias entre niveles</caption>
-        <thead><tr><th scope="col"></th><th scope="col">Noir</th><th scope="col">Madera Vinilo</th><th scope="col">Roble Reserva</th></tr></thead>
+        <caption class="hint" style="text-align:left;padding:14px 18px;caption-side:top">Qué trae cada kit</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Básico</th><th scope="col">Complementos</th><th scope="col">Complementos + Vasos</th></tr></thead>
         <tbody>
-          <tr><td>Caja</td><td>Cartón rígido negro mate</td><td>Madera</td><td>Madera</td></tr>
-          <tr><td>Logo y nombre</td><td>Vinilo dorado</td><td>Vinilo dorado</td><td>Vinilo dorado</td></tr>
+          <tr><td>Caja negra rígida con nombre en vinilo dorado</td><td class="yes">Incluida</td><td class="yes">Incluida</td><td class="yes">Incluida</td></tr>
+          <tr><td>Tapa ahumadora, 4 virutas, cuchara y cepillo</td><td class="yes">Incluido</td><td class="yes">Incluido</td><td class="yes">Incluido</td></tr>
+          <tr><td>Soplete recargable</td><td>—</td><td class="yes">Incluido</td><td class="yes">Incluido</td></tr>
+          <tr><td>Dispensador cabeza de ciervo</td><td>—</td><td class="yes">Incluido</td><td class="yes">Incluido</td></tr>
+          <tr><td>Base de madera y molde de hielo redondo</td><td>—</td><td class="yes">Incluidos</td><td class="yes">Incluidos</td></tr>
           <tr><td>2 vasos de whisky de cristal</td><td>—</td><td>—</td><td class="yes">Incluidos</td></tr>
-          <tr><td>Kit Básico</td><td class="num">$49.990</td><td class="num">$54.990</td><td class="num">$64.990</td></tr>
-          <tr><td>Kit Premium</td><td class="num">$79.990</td><td class="num">$86.990</td><td class="num">$99.990</td></tr>
-          <tr><td>Recetario, presentación de regalo y envío en la RM</td><td class="yes">Incluido</td><td class="yes">Incluido</td><td class="yes">Incluido</td></tr>
+          <tr><td>Precio</td><td class="num">$44.990</td><td class="num">$69.990</td><td class="num">$84.990</td></tr>
+          <tr><td>Recetario, tarjeta y envío en la RM</td><td class="yes">Incluido</td><td class="yes">Incluido</td><td class="yes">Incluido</td></tr>
         </tbody>
       </table>
     </div>
@@ -392,11 +389,11 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       <p class="lead">Desde 30 unidades, con el logo de tu empresa en vinilo dorado, tarjeta corporativa y despacho a cada oficina o colaborador.</p>
       <div class="cmp" style="margin-top:6px">
         <table>
-          <thead><tr><th scope="col">Precio por unidad (≥30)</th><th scope="col">Básico</th><th scope="col">Premium</th></tr></thead>
+          <thead><tr><th scope="col">Kit</th><th scope="col">Precio por unidad (≥30)</th></tr></thead>
           <tbody>
-            <tr><td>Noir</td><td class="num">$42.990</td><td class="num">$67.990</td></tr>
-            <tr><td>Madera Vinilo</td><td class="num">$46.990</td><td class="num">$73.990</td></tr>
-            <tr><td>Roble Reserva (con 2 vasos)</td><td class="num">$55.990</td><td class="num">$84.990</td></tr>
+            <tr><td>Básico</td><td class="num">$38.990</td></tr>
+            <tr><td>Complementos</td><td class="num">$59.990</td></tr>
+            <tr><td>Complementos + Vasos</td><td class="num">$72.990</td></tr>
           </tbody>
         </table>
       </div>
@@ -407,7 +404,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       <div class="field"><label for="bRut">RUT empresa</label><input type="text" id="bRut"></div>
       <div class="field"><label for="bNom">Nombre de contacto</label><input type="text" id="bNom" required></div>
       <div class="field"><label for="bMail">Correo</label><input type="email" id="bMail" required></div>
-      <div class="field"><label for="bTier">Nivel</label><select id="bTier"><option>Noir</option><option>Madera Vinilo</option><option>Roble Reserva</option><option>Aún no sé</option></select></div>
+      <div class="field"><label for="bTier">Kit</label><select id="bTier"><option>Kit Básico</option><option>Kit Complementos</option><option>Kit Complementos + Vasos</option><option>Aún no sé</option></select></div>
       <div class="field"><label for="bQty">Cantidad estimada</label><input type="number" id="bQty" min="30" value="50"></div>
       <div class="field full"><label for="bMsg">Fecha de entrega, logo y comentarios</label><textarea id="bMsg"></textarea></div>
       <div class="full"><button class="btn btn-gold" type="submit">Cotizar por WhatsApp</button></div>
@@ -421,7 +418,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     <div class="eyebrow">Preguntas frecuentes</div>
     <h2 style="font-size:clamp(32px,4vw,46px);margin:10px 0 18px">Antes de regalar</h2>
     <details><summary>¿El soplete viene con gas?</summary><p>No. Por normativa de transporte se envía vacío. Se recarga con gas butano de cualquier ferretería o supermercado.</p></details>
-    <details><summary>¿Qué diferencia hay entre Madera Vinilo y Roble Reserva?</summary><p>Las dos usan caja de madera con logo y nombre en vinilo dorado. Roble Reserva suma 2 vasos de whisky de cristal: el regalo completo para estrenar el ritual.</p></details>
+    <details><summary>¿Qué diferencia hay entre los tres kits?</summary><p>Los tres traen la tapa ahumadora, 4 virutas, cuchara, cepillo y la caja negra de regalo con el nombre. El Kit Complementos suma soplete, dispensador cabeza de ciervo, base de madera y molde de hielo redondo. El Kit Complementos + Vasos agrega 2 vasos de whisky de cristal: el regalo completo para estrenar el ritual.</p></details>
     <details><summary>¿Puedo escribir mi propio mensaje en la tarjeta?</summary><p>Sí. Al reservar, escribe tu mensaje (hasta 200 caracteres) y lo imprimimos en la tarjeta de regalo que va dentro del kit. Si no escribes nada, va una tarjeta con un saludo de Humo &amp; Roble.</p></details>
     <details><summary>¿Cómo se cuida la tapa barrica?</summary><p>Límpiala con el cepillo incluido después de cada uso, sin agua ni lavavajillas, y guárdala seca.</p></details>
     <details><summary>¿Cuánto demora el envío?</summary><p>Despachamos en 1 a 2 días hábiles. En la Región Metropolitana se despacha en 24 a 48 horas hábiles y el envío es gratis. A regiones se despacha en 2 a 5 días hábiles y el envío se cotiza según la comuna, al confirmar tu pedido por WhatsApp.</p></details>
@@ -450,7 +447,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     <div class="field"><label for="cCom">Comuna de despacho</label><input type="text" id="cCom" placeholder="Ej.: Providencia" autocomplete="address-level2"></div>
     <label class="consent"><input type="checkbox" id="cAcepto"> <span>Soy mayor de 18 años y acepto los <a href="terminos.html" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>. Entiendo que los kits personalizados no tienen derecho a retracto; la garantía legal se mantiene.</span></label>
     <button class="btn btn-gold" id="checkout" type="button">Reservar por WhatsApp</button>
-    <p class="hint" style="margin-top:8px">Te confirmamos stock, fecha de entrega y datos de transferencia por WhatsApp. Preventa: abono 50% para reservar.</p>
+    <p class="hint" style="margin-top:8px">Te confirmamos stock, fecha de entrega y datos de transferencia por WhatsApp. Para reservar, abono del 50%.</p>
     <p class="note" id="checkoutNote" role="status" hidden></p>
   </div>
 </aside>
@@ -459,15 +456,15 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 
 <script>
 (function(){
+  var BASE=["Tapa ahumadora de madera (modelo Barril o Hexagonal)","4 latas de viruta: roble, cerezo, manzano, nogal","Cuchara y cepillo de limpieza","Caja negra rígida con el nombre en vinilo dorado","Recetario premium + video por QR"];
+  var PLUS=["Soplete recargable (sin gas)","Dispensador vertedor cabeza de ciervo","Base de madera","Molde de hielo de silicona redondo"];
   var TIERS=[
-    {id:"noir",name:"Noir",tag:"Base",finish:"Caja negra de cartón · vinilo dorado",cls:"noir",p:{b:49990,p:79990}},
-    {id:"madera",name:"Madera Vinilo",tag:"Más elegido",finish:"Caja de madera · logo y nombre en vinilo",cls:"wood-bg vinyl",p:{b:54990,p:86990},featured:true},
-    {id:"roble",name:"Roble Reserva",tag:"Reserva",finish:"Caja de madera · vinilo dorado · 2 vasos de cristal",cls:"wood-bg vinyl",p:{b:64990,p:99990},extra:"2 vasos de whisky de cristal"}
+    {id:"basico",name:"Kit Básico",tag:"Para empezar",finish:"El ritual completo en caja de regalo",cls:"noir",price:44990,plus:[]},
+    {id:"comp",name:"Kit Complementos",tag:"Más elegido",finish:"Todo lo necesario para ahumar desde el primer día",cls:"noir",price:69990,plus:PLUS,featured:true},
+    {id:"vasos",name:"Kit Complementos + Vasos",tag:"Regalo completo",finish:"Complementos más 2 vasos de whisky de cristal",cls:"noir",price:84990,plus:PLUS.concat(["2 vasos de whisky de cristal"])}
   ];
-  var BASE=["Tapa ahumadora de madera (modelo Barril o Hexagonal)","4 latas de viruta: roble, cerezo, manzano, nogal","Cuchara y cepillo de limpieza","Nombre del destinatario incluido","Recetario premium + video por QR"];
-  var PLUS=["Molde de hielo de silicona redondo","Soplete recargable (sin gas)","Tapón vertedor cabeza de ciervo"];
   var WA="56957594566"; // <-- número de WhatsApp de Humo & Roble (56 + 9 + 8 dígitos)
-  var state={kit:"p",pTier:"noir",pKit:"p",model:"barril",cart:[]};
+  var state={pTier:"comp",model:"barril",cart:[]};
   var MODELS={barril:"Barril",hex:"Hexagonal"};
   var fmt=function(n){return "$"+n.toLocaleString("es-CL");};
   var $=function(id){return document.getElementById(id);};
@@ -479,16 +476,13 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     var html="";
     TIERS.forEach(function(t){
       var items=BASE.map(function(x){return "<li>"+x+"</li>";}).join("");
-      if(t.extra) items+='<li class="plus">'+t.extra+"</li>";
-      if(state.kit==="p") items+=PLUS.map(function(x){return '<li class="plus">'+x+"</li>";}).join("");
+      items+=t.plus.map(function(x){return '<li class="plus">'+x+"</li>";}).join("");
       html+='<article class="tier'+(t.featured?" featured":"")+'"><span class="tag">'+t.tag+'</span>'+boxHTML(t)+
         '<div><h3>'+t.name+'</h3></div><p class="finish">'+t.finish+'</p>'+
-        '<div class="price num">'+fmt(t.p[state.kit])+'<small>Kit '+(state.kit==="b"?"Básico":"Premium")+' · IVA incluido · envío gratis RM</small></div>'+
+        '<div class="price num">'+fmt(t.price)+'<small>IVA incluido · envío gratis RM</small></div>'+
         '<ul>'+items+'</ul><button class="btn '+(t.featured?"btn-gold":"btn-ghost")+'" type="button" data-add="'+t.id+'">Agregar al carro</button></article>';
     });
     $("tiers").innerHTML=html;
-    $("tBas").setAttribute("aria-pressed",state.kit==="b");
-    $("tPre").setAttribute("aria-pressed",state.kit==="p");
   }
   function setModel(m,notify){state.model=m;document.querySelectorAll(".model").forEach(function(a){var on=a.dataset.model===m;a.classList.toggle("sel",on);var b=a.querySelector("[data-model-pick]");b.className="btn "+(on?"btn-gold":"btn-ghost");b.textContent=on?"Modelo "+MODELS[m]+" elegido ✓":"Elegir modelo "+MODELS[a.dataset.model];b.setAttribute("aria-pressed",String(on));});if(notify)toast("Modelo "+MODELS[m]+" elegido. Ahora elige tu caja.");}
   function tierById(id){return TIERS.filter(function(t){return t.id===id;})[0];}
@@ -498,17 +492,16 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     var nm=raw?esc(raw.toUpperCase()):"PARA: TU NOMBRE";
     var box=$("pvBox"); box.className="box "+t.cls;
     $("pvName").innerHTML=nm;
-    $("pvCaption").textContent="Caja "+t.name+" · "+(t.id==="roble"?"nombre en vinilo + 2 vasos de cristal":"nombre en vinilo")+" · Kit "+(state.pKit==="b"?"Básico":"Premium");
-    $("pPrice").textContent=fmt(t.p[state.pKit]);
+    $("pvCaption").textContent="Caja negra · nombre en vinilo dorado · "+t.name;
+    $("pPrice").textContent=fmt(t.price);
     $("pTier").innerHTML=TIERS.map(function(x){return '<button type="button" class="opt" data-ptier="'+x.id+'" aria-pressed="'+(x.id===state.pTier)+'">'+x.name+'</button>';}).join("");
-    $("pKit").innerHTML=[["b","Kit Básico"],["p","Kit Premium"]].map(function(k){return '<button type="button" class="opt" data-pkit="'+k[0]+'" aria-pressed="'+(k[0]===state.pKit)+'">'+k[1]+'</button>';}).join("");
   }
-  function addToCart(tierId,kit,name){
+  function addToCart(tierId,name){
     var t=tierById(tierId);
-    var key=tierId+kit+state.model+(name||"");
+    var key=tierId+state.model+(name||"");
     var found=state.cart.filter(function(i){return i.key===key;})[0];
-    if(found) found.q++; else state.cart.push({key:key,t:t.name,kit:kit,model:state.model,name:name||"",price:t.p[kit],q:1});
-    renderCart(); toast(t.name+" · Kit "+(kit==="b"?"Básico":"Premium")+" · modelo "+MODELS[state.model]+" agregado");
+    if(found) found.q++; else state.cart.push({key:key,t:t.name,model:state.model,name:name||"",price:t.price,q:1});
+    renderCart(); toast(t.name+" · modelo "+MODELS[state.model]+" agregado");
   }
   function renderCart(){
     var n=0,tot=0;
@@ -516,7 +509,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
     $("cartCount").textContent=n; $("total").textContent=fmt(tot);
     if(!state.cart.length){$("items").innerHTML='<p class="empty">Tu carro está vacío.</p>';return;}
     $("items").innerHTML=state.cart.map(function(i,idx){
-      return '<div class="item"><div><div class="t">'+i.t+' · Kit '+(i.kit==="b"?"Básico":"Premium")+'</div><div class="d">Modelo '+MODELS[i.model]+' · '+(i.name?"Nombre: "+esc(i.name):"Nombre: lo indicas al pagar")+'</div></div>'+
+      return '<div class="item"><div><div class="t">'+i.t+'</div><div class="d">Modelo '+MODELS[i.model]+' · '+(i.name?"Nombre: "+esc(i.name):"Nombre: lo indicas al pagar")+'</div></div>'+
         '<div class="num">'+fmt(i.price*i.q)+'</div><div class="qty"><button type="button" aria-label="Quitar uno" data-dec="'+idx+'">−</button><span class="num">'+i.q+'</span><button type="button" aria-label="Agregar uno" data-inc="'+idx+'">+</button></div></div>';
     }).join("");
   }
@@ -540,11 +533,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 
   document.addEventListener("click",function(e){
     var el=e.target.closest("button"); if(!el) return;
-    if(el.id==="tBas"){state.kit="b";renderTiers();}
-    else if(el.id==="tPre"){state.kit="p";renderTiers();}
-    else if(el.dataset.add){addToCart(el.dataset.add,state.kit,"");}
+    if(el.dataset.add){addToCart(el.dataset.add,"");}
     else if(el.dataset.ptier){state.pTier=el.dataset.ptier;renderPerso();}
-    else if(el.dataset.pkit){state.pKit=el.dataset.pkit;renderPerso();}
     else if(el.dataset.modelPick){setModel(el.dataset.modelPick,true);}
     else if(el.dataset.img){var g=el.closest(".gal");g.querySelector(".main").src=el.dataset.img;g.querySelectorAll("[data-img]").forEach(function(b){b.setAttribute("aria-pressed",String(b===el));});}
     else if(el.dataset.wood){wsel=el.dataset.wood;renderRecipes();}
@@ -556,27 +546,27 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       if(!state.cart.length){$("checkoutNote").textContent="Agrega al menos un kit para reservar.";$("checkoutNote").hidden=false;return;}
       if(!$("cAcepto").checked){$("checkoutNote").textContent="Para continuar, marca que aceptas los Términos y la Política de Privacidad.";$("checkoutNote").hidden=false;$("cAcepto").focus();return;}
       $("checkoutNote").hidden=true;
-      var lines=state.cart.map(function(i){return "• "+i.q+" × "+i.t+" Kit "+(i.kit==="b"?"Básico":"Premium")+" – modelo "+MODELS[i.model]+" ("+fmt(i.price*i.q)+")"+(i.name?" – Nombre: "+i.name:"");});
+      var lines=state.cart.map(function(i){return "• "+i.q+" × "+i.t+" – modelo "+MODELS[i.model]+" ("+fmt(i.price*i.q)+")"+(i.name?" – Nombre: "+i.name:"");});
       var tot=state.cart.reduce(function(a,i){return a+i.q*i.price;},0), com=$("cCom").value.trim(), cm=$("cMsg").value.trim();
-      var msg="Hola Humo & Roble, quiero reservar en la preventa:\n"+lines.join("\n")+"\nTotal: "+fmt(tot)+" (IVA incluido; envío gratis en la RM, a regiones por cotizar)"+(cm?"\nMensaje para la tarjeta: \""+cm+"\"":"")+(com?"\nComuna: "+com:"");
+      var msg="Hola Humo & Roble, quiero hacer este pedido:\n"+lines.join("\n")+"\nTotal: "+fmt(tot)+" (IVA incluido; envío gratis en la RM, a regiones por cotizar)"+(cm?"\nMensaje para la tarjeta: \""+cm+"\"":"")+(com?"\nComuna: "+com:"");
       window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
     }
   });
   $("scrim").addEventListener("click",function(){openCart(false);});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("drawer").classList.contains("open"))openCart(false);});
   $("pName").addEventListener("input",renderPerso);
-  $("persoForm").addEventListener("submit",function(e){e.preventDefault();addToCart(state.pTier,state.pKit,$("pName").value.trim());});
+  $("persoForm").addEventListener("submit",function(e){e.preventDefault();addToCart(state.pTier,$("pName").value.trim());});
   $("b2bForm").addEventListener("submit",function(e){
     e.preventDefault();
     var note=$("b2bNote"), emp=$("bEmp").value.trim(), mail=$("bMail").value.trim(), nom=$("bNom").value.trim();
     if(!emp||!nom||!mail||mail.indexOf("@")<1){note.textContent="Completa empresa, nombre de contacto y un correo válido para preparar la cotización.";note.hidden=false;return;}
     var q=Math.max(30,parseInt($("bQty").value,10)||30), tier=$("bTier").value;
     var t=TIERS.filter(function(x){return x.name===tier;})[0];
-    var b2b={noir:[42990,67990],madera:[46990,73990],roble:[55990,84990]};
-    var est=t?(" Estimado para "+q+" Kit Básico "+tier+": "+fmt(b2b[t.id][0]*q)+" IVA incluido."):"";
+    var b2b={basico:38990,comp:59990,vasos:72990};
+    var est=t?(" Estimado para "+q+" "+tier+": "+fmt(b2b[t.id]*q)+" IVA incluido."):"";
     note.textContent="Abriendo WhatsApp con tu solicitud de cotización para "+emp+"."+est;
     note.hidden=false;
-    var msg="Hola Humo & Roble, quiero cotizar regalos corporativos.\nEmpresa: "+emp+($("bRut").value.trim()?" (RUT "+$("bRut").value.trim()+")":"")+"\nContacto: "+nom+" – "+mail+"\nNivel: "+tier+"\nCantidad: "+q+($("bMsg").value.trim()?"\nComentarios: "+$("bMsg").value.trim():"");
+    var msg="Hola Humo & Roble, quiero cotizar regalos corporativos.\nEmpresa: "+emp+($("bRut").value.trim()?" (RUT "+$("bRut").value.trim()+")":"")+"\nContacto: "+nom+" – "+mail+"\nKit: "+tier+"\nCantidad: "+q+($("bMsg").value.trim()?"\nComentarios: "+$("bMsg").value.trim():"");
     window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
   });
 
