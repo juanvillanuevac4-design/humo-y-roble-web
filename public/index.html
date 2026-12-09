@@ -92,6 +92,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,12,11,.92);backdrop-f
 .tier h3{font-size:28px}
 .tier .finish{color:var(--muted);font-size:14px;margin-top:-8px}
 .price{font:700 34px var(--body);letter-spacing:-.01em}
+.tier-img{margin:0}.tier-img img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}.tier-img figcaption{font-size:12px;color:var(--muted);margin-top:6px}
 .price small{display:block;font:500 13px var(--body);color:var(--muted);letter-spacing:0}
 .tier ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted)}
 .tier li{display:flex;gap:10px}
@@ -364,7 +365,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
           <tr><td>Soplete recargable</td><td>—</td><td class="yes">Incluido</td><td class="yes">Incluido</td></tr>
           <tr><td>Dispensador cabeza de ciervo</td><td>—</td><td class="yes">Incluido</td><td class="yes">Incluido</td></tr>
           <tr><td>Base de madera y molde de hielo redondo</td><td>—</td><td class="yes">Incluidos</td><td class="yes">Incluidos</td></tr>
-          <tr><td>2 vasos de whisky</td><td>—</td><td>—</td><td class="yes">Incluidos</td></tr>
+          <tr><td>2 vasos de whisky (354 ml)</td><td>—</td><td>—</td><td class="yes">Incluidos</td></tr>
           <tr><td>Precio</td><td class="num">$44.990</td><td class="num">$69.990</td><td class="num"><s style="color:var(--muted)">$84.990</s> $79.990<br><small style="color:#C9A24B">Promo Navidad</small></td></tr>
           <tr><td>Recetario, tarjeta y envío en la RM</td><td class="yes">Incluido</td><td class="yes">Incluido</td><td class="yes">Incluido</td></tr>
         </tbody>
@@ -461,7 +462,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
   var TIERS=[
     {id:"basico",name:"Kit Básico",tag:"Para empezar",finish:"El ritual completo en caja de regalo",cls:"noir",price:44990,plus:[]},
     {id:"comp",name:"Kit Complementos",tag:"Más elegido",finish:"Todo lo necesario para ahumar desde el primer día",cls:"noir",price:69990,plus:PLUS,featured:true},
-    {id:"vasos",name:"Kit Complementos + Vasos",tag:"Regalo completo",finish:"Complementos más 2 vasos de whisky",cls:"noir",price:79990,was:84990,promo:"Promo Navidad hasta el 24/12",plus:PLUS.concat(["2 vasos de whisky"])}
+    {id:"vasos",name:"Kit Complementos + Vasos",tag:"Regalo completo",finish:"Complementos más 2 vasos de whisky",cls:"noir",price:79990,was:84990,promo:"Promo Navidad hasta el 24/12",plus:PLUS.concat(["2 vasos de whisky de 354 ml"]),img:"img/vaso-whisky.jpg?v=1"}
   ];
   var WA="56957594566"; // <-- número de WhatsApp de Humo & Roble (56 + 9 + 8 dígitos)
   var state={pTier:"comp",model:"barril",cart:[]};
@@ -478,7 +479,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       var items=BASE.map(function(x){return "<li>"+x+"</li>";}).join("");
       items+=t.plus.map(function(x){return '<li class="plus">'+x+"</li>";}).join("");
       html+='<article class="tier'+(t.featured?" featured":"")+'"><span class="tag">'+t.tag+'</span>'+boxHTML(t)+
-        '<div><h3>'+t.name+'</h3></div><p class="finish">'+t.finish+'</p>'+
+        '<div><h3>'+t.name+'</h3></div><p class="finish">'+t.finish+'</p>'+(t.img?'<figure class="tier-img"><img src="'+t.img+'" alt="Vaso de whisky de 354 ml incluido en el kit, con hielo, sobre base de madera" loading="lazy" width="640" height="640"><figcaption>El vaso del kit (354 ml)</figcaption></figure>':'')+
         '<div class="price num">'+(t.was?'<s style="font-size:18px;color:var(--muted);font-weight:500;margin-right:8px">'+fmt(t.was)+'</s>':'')+fmt(t.price)+'<small>'+(t.promo?'<b style="color:#C9A24B">'+t.promo+'</b> · ':'')+'IVA incluido · envío gratis RM</small></div>'+
         '<ul>'+items+'</ul><button class="btn '+(t.featured?"btn-gold":"btn-ghost")+'" type="button" data-add="'+t.id+'">Agregar al carro</button></article>';
     });
