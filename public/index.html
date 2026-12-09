@@ -289,7 +289,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       <div><div class="eyebrow">Tres kits, una caja de regalo</div><h2>Elige tu kit, nosotros ponemos el ritual</h2></div>
     </div>
     <div class="tiers" id="tiers"></div>
-    <p class="hint" style="margin-top:18px"><b style="color:#C9A24B">Navidad:</b> pedidos con despacho a regiones hasta el 15 de diciembre. Los tres kits vienen en caja negra rígida de regalo con el nombre en vinilo dorado. El soplete se envía sin gas. Todos los precios incluyen IVA. Envío gratis en la Región Metropolitana; a regiones el envío se cotiza al confirmar el pedido.</p>
+    <p class="hint" style="margin-top:18px"><b style="color:#C9A24B">Navidad:</b> Kit Complementos + Vasos a $79.990 (antes $84.990) hasta el 24 de diciembre. Pedidos con despacho a regiones hasta el 15 de diciembre. Los tres kits vienen en caja negra rígida de regalo con el nombre en vinilo dorado. El soplete se envía sin gas. Todos los precios incluyen IVA. Envío gratis en la Región Metropolitana; a regiones el envío se cotiza al confirmar el pedido.</p>
   </div>
 </section>
 
@@ -365,7 +365,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
           <tr><td>Dispensador cabeza de ciervo</td><td>—</td><td class="yes">Incluido</td><td class="yes">Incluido</td></tr>
           <tr><td>Base de madera y molde de hielo redondo</td><td>—</td><td class="yes">Incluidos</td><td class="yes">Incluidos</td></tr>
           <tr><td>2 vasos de whisky de cristal</td><td>—</td><td>—</td><td class="yes">Incluidos</td></tr>
-          <tr><td>Precio</td><td class="num">$44.990</td><td class="num">$69.990</td><td class="num">$84.990</td></tr>
+          <tr><td>Precio</td><td class="num">$44.990</td><td class="num">$69.990</td><td class="num"><s style="color:var(--muted)">$84.990</s> $79.990<br><small style="color:#C9A24B">Promo Navidad</small></td></tr>
           <tr><td>Recetario, tarjeta y envío en la RM</td><td class="yes">Incluido</td><td class="yes">Incluido</td><td class="yes">Incluido</td></tr>
         </tbody>
       </table>
@@ -461,7 +461,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
   var TIERS=[
     {id:"basico",name:"Kit Básico",tag:"Para empezar",finish:"El ritual completo en caja de regalo",cls:"noir",price:44990,plus:[]},
     {id:"comp",name:"Kit Complementos",tag:"Más elegido",finish:"Todo lo necesario para ahumar desde el primer día",cls:"noir",price:69990,plus:PLUS,featured:true},
-    {id:"vasos",name:"Kit Complementos + Vasos",tag:"Regalo completo",finish:"Complementos más 2 vasos de whisky de cristal",cls:"noir",price:84990,plus:PLUS.concat(["2 vasos de whisky de cristal"])}
+    {id:"vasos",name:"Kit Complementos + Vasos",tag:"Regalo completo",finish:"Complementos más 2 vasos de whisky de cristal",cls:"noir",price:79990,was:84990,promo:"Promo Navidad hasta el 24/12",plus:PLUS.concat(["2 vasos de whisky de cristal"])}
   ];
   var WA="56957594566"; // <-- número de WhatsApp de Humo & Roble (56 + 9 + 8 dígitos)
   var state={pTier:"comp",model:"barril",cart:[]};
@@ -479,7 +479,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       items+=t.plus.map(function(x){return '<li class="plus">'+x+"</li>";}).join("");
       html+='<article class="tier'+(t.featured?" featured":"")+'"><span class="tag">'+t.tag+'</span>'+boxHTML(t)+
         '<div><h3>'+t.name+'</h3></div><p class="finish">'+t.finish+'</p>'+
-        '<div class="price num">'+fmt(t.price)+'<small>IVA incluido · envío gratis RM</small></div>'+
+        '<div class="price num">'+(t.was?'<s style="font-size:18px;color:var(--muted);font-weight:500;margin-right:8px">'+fmt(t.was)+'</s>':'')+fmt(t.price)+'<small>'+(t.promo?'<b style="color:#C9A24B">'+t.promo+'</b> · ':'')+'IVA incluido · envío gratis RM</small></div>'+
         '<ul>'+items+'</ul><button class="btn '+(t.featured?"btn-gold":"btn-ghost")+'" type="button" data-add="'+t.id+'">Agregar al carro</button></article>';
     });
     $("tiers").innerHTML=html;
