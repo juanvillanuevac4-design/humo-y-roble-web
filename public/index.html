@@ -337,7 +337,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
       <div><div class="eyebrow">Tarjeta de regalo incluida</div><h2 id="tarjetaTitle" style="font-size:clamp(32px,4vw,46px);margin-top:10px">Lo que no cabe en el whisky, va en la tarjeta</h2>
         <p class="lead" style="margin-top:12px">Escribe tu mensaje y lo imprimimos en una tarjeta elegante, sellada con lacre dentro de la caja. Sin costo extra.</p></div>
       <div class="field"><span class="legend" id="lgOcc">Ideas para empezar</span><div class="opts" role="group" aria-labelledby="lgOcc">
-        <button type="button" class="opt" data-occ="navidad" aria-pressed="true">Navidad</button><button type="button" class="opt" data-occ="cumple" aria-pressed="false">Cumpleaños</button><button type="button" class="opt" data-occ="gracias" aria-pressed="false">Agradecimiento</button><button type="button" class="opt" data-occ="aniv" aria-pressed="false">Aniversario</button></div></div>
+        <button type="button" class="opt" data-occ="navidad" aria-pressed="true">Navidad</button><button type="button" class="opt" data-occ="papa" aria-pressed="false">Papá</button><button type="button" class="opt" data-occ="cumple" aria-pressed="false">Cumpleaños</button><button type="button" class="opt" data-occ="amigo" aria-pressed="false">Amigo</button><button type="button" class="opt" data-occ="gracias" aria-pressed="false">Agradecimiento</button><button type="button" class="opt" data-occ="aniv" aria-pressed="false">Aniversario</button></div></div>
       <div class="row" style="gap:12px;flex-wrap:wrap">
         <div class="field" style="flex:1;min-width:160px"><label for="gcToIn">Para</label><input type="text" id="gcToIn" maxlength="30" value="papá" autocomplete="off"></div>
         <div class="field" style="flex:1;min-width:160px"><label for="gcFromIn">Firma</label><input type="text" id="gcFromIn" maxlength="30" value="Con cariño, Cami" autocomplete="off"></div>
@@ -602,9 +602,11 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-s
 
   renderTiers(); renderPerso(); renderRecipes(); renderCart(); setModel("barril",false);
   var OCC={navidad:["papá","Por las conversaciones largas y los brindis que aún nos quedan. Que este humo te acompañe en cada uno de ellos.","Con cariño, Cami"],
-    cumple:["Andrés","Otro año más sabio, otro whisky mejor servido. Que celebres este y muchos más con buen humo y mejor compañía.","Un abrazo, Pato"],
-    gracias:["Sra. Carolina","Gracias por la confianza y por un año de trabajo conjunto. Un brindis por los proyectos que vienen.","Tu equipo"],
-    aniv:["mi amor","Diez años y todavía me sorprendes. Este es para nuestras noches de conversación sin apuro.","Tuya, siempre"]};
+    papa:["papá","Por todo lo que me enseñaste sin decirlo. Este brindis es para ti, con humo, calma y el whisky que te mereces.","Tu hijo, Tomás"],
+    cumple:["Andrés","Un año más para celebrarlo como se debe: sin apuro, buena compañía y un vaso que huela a roble. ¡Salud!","Un abrazo, Pato"],
+    amigo:["Nico","Por las historias que solo nosotros entendemos y las que todavía nos faltan por contar. Que el próximo brindis sea juntos.","Tu amigo, Seba"],
+    gracias:["Sra. Carolina","Gracias por la confianza y por este año de trabajo conjunto. Que este humo acompañe los brindis por lo que viene.","Tu equipo"],
+    aniv:["mi amor","Por cada noche de conversación sin reloj. Que este ritual sea nuestra excusa para seguir brindando, siempre juntos.","Tuya, siempre"]};
   function gcSync(fromCart){
     var to=$("gcToIn").value.trim(), msg=$("gcMsgIn").value, fr=$("gcFromIn").value.trim();
     $("gcTo").textContent=to?"Para "+to:""; $("gcMsg").textContent=msg||"Tu mensaje aquí."; $("gcFrom").textContent=fr;
